@@ -593,5 +593,117 @@
 		"RetiringFeature": "Best Practices",
 		"RetirementDate": "2027-09-30",
 		"Link": "https://azure.microsoft.com/updates/v2/Azure-Automanage-Best-Practices-Retirement-Migrate-to-Azure-Policy"
+	},
+	{
+		"Id": 1000,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "D-series",
+		"RetirementDate": "2028-05-01",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1001,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "Ds-series",
+		"RetirementDate": "2028-05-01",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1002,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "Dv2-series",
+		"RetirementDate": "2028-05-01",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1003,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "Dsv2-series",
+		"RetirementDate": "2028-05-01",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1004,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "Av2-series",
+		"RetirementDate": "2028-11-15",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1005,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "AMv2-series",
+		"RetirementDate": "2028-11-15",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1006,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "B-series (V1)",
+		"RetirementDate": "2028-11-15",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1007,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "F-series",
+		"RetirementDate": "2028-11-15",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1008,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "Fs-series",
+		"RetirementDate": "2028-11-15",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1009,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "Fsv2-series",
+		"RetirementDate": "2028-11-15",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1010,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "G-series",
+		"RetirementDate": "2028-11-15",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1011,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "Gs-series",
+		"RetirementDate": "2028-11-15",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1012,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "M192-series",
+		"RetirementDate": "2027-03-31",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1013,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "NVv3-series",
+		"RetirementDate": "2026-09-30",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1014,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "NVv4-series",
+		"RetirementDate": "2026-09-30",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
+	},
+	{
+		"Id": 1015,
+		"ServiceName": "Virtual Machines",
+		"RetiringFeature": "NV-series",
+		"RetirementDate": "2026-09-30",
+		"Link": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/retirement/retired-sizes-list"
 	}
 ]

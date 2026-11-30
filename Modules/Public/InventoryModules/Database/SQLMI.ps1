@@ -37,20 +37,16 @@ if ($Task -eq 'Processing') {
                     {
                         $RetiredFeature = foreach ($Retire in $Retired)
                             {
-                                $RetiredServiceID = $Unsupported | Where-Object {$_.Id -eq $Retired.ServiceID}
+                                $RetiredServiceID = $Unsupported | Where-Object {$_.Id -eq $Retire.ServiceID}
                                 $tmp0 = [pscustomobject]@{
                                         'RetiredFeature'            = $RetiredServiceID.RetiringFeature
                                         'RetiredDate'               = $RetiredServiceID.RetirementDate 
                                     }
                                 $tmp0
                             }
-                        $RetiringFeature = if ($RetiredFeature.RetiredFeature.count -gt 1) { $RetiredFeature.RetiredFeature | ForEach-Object { $_ + ' ,' } }else { $RetiredFeature.RetiredFeature}
-                        $RetiringFeature = [string]$RetiringFeature
-                        $RetiringFeature = if ($RetiringFeature -like '* ,*') { $RetiringFeature -replace ".$" }else { $RetiringFeature }
-
-                        $RetiringDate = if ($RetiredFeature.RetiredDate.count -gt 1) { $RetiredFeature.RetiredDate | ForEach-Object { $_ + ' ,' } }else { $RetiredFeature.RetiredDate}
-                        $RetiringDate = [string]$RetiringDate
-                        $RetiringDate = if ($RetiringDate -like '* ,*') { $RetiringDate -replace ".$" }else { $RetiringDate }
+                        $RetiredFeature = $RetiredFeature | Where-Object { $_.RetiredFeature } | Sort-Object RetiredFeature -Unique
+                        $RetiringFeature = $RetiredFeature.RetiredFeature -join ', '
+                        $RetiringDate = $RetiredFeature.RetiredDate -join ', '
                     }
                 else 
                     {
@@ -59,7 +55,7 @@ if ($Task -eq 'Processing') {
                     }
                 $Tags = if(!!($1.tags.psobject.properties)){$1.tags.psobject.properties}else{'0'}
 
-                $pvteps = if(!($1.privateEndpointConnections)) {[pscustomobject]@{id = 'NONE'}} else {$1.privateEndpointConnections | Select-Object @{Name="id";Expression={$_.id.split("/")[8]}}}
+                $pvteps = if(!($data.privateEndpointConnections)) {[pscustomobject]@{id = 'NONE'}} else {$data.privateEndpointConnections | Select-Object @{Name="id";Expression={$_.id.split("/")[10]}}}
 
                 foreach ($pvtep in $pvteps) {
                     foreach ($Tag in $Tags) {
@@ -74,8 +70,8 @@ if ($Task -eq 'Processing') {
                             'SkuName'               = $1.sku.Name;
                             'SkuCapacity'           = $1.sku.capacity;
                             'SkuTier'               = $1.sku.tier;
-                            'Admin Login'           = $data.adminitrators.login;
-                            'AzureADOnlyAuthentication'           = $data.adminitrators.azureADOnlyAuthentication;
+                            'Admin Login'           = $data.administrators.login;
+                            'ActiveDirectoryOnlyAuthentication' = $data.administrators.azureADOnlyAuthentication;
                             'Private Endpoint'      = $pvtep.id;
                             'FQDN'                  = $data.fullyQualifiedDomainName;
                             'Public Network Access' = $data.publicDataEndpointEnabled;

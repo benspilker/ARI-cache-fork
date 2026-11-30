@@ -41,20 +41,16 @@ If ($Task -eq 'Processing') {
                     {
                         $RetiredFeature = foreach ($Retire in $Retired)
                             {
-                                $RetiredServiceID = $Unsupported | Where-Object {$_.Id -eq $Retired.ServiceID}
+                                $RetiredServiceID = $Unsupported | Where-Object {$_.Id -eq $Retire.ServiceID}
                                 $tmp0 = [pscustomobject]@{
                                         'RetiredFeature'            = $RetiredServiceID.RetiringFeature
                                         'RetiredDate'               = $RetiredServiceID.RetirementDate 
                                     }
                                 $tmp0
                             }
-                        $RetiringFeature = if ($RetiredFeature.RetiredFeature.count -gt 1) { $RetiredFeature.RetiredFeature | ForEach-Object { $_ + ' ,' } }else { $RetiredFeature.RetiredFeature}
-                        $RetiringFeature = [string]$RetiringFeature
-                        $RetiringFeature = if ($RetiringFeature -like '* ,*') { $RetiringFeature -replace ".$" }else { $RetiringFeature }
-
-                        $RetiringDate = if ($RetiredFeature.RetiredDate.count -gt 1) { $RetiredFeature.RetiredDate | ForEach-Object { $_ + ' ,' } }else { $RetiredFeature.RetiredDate}
-                        $RetiringDate = [string]$RetiringDate
-                        $RetiringDate = if ($RetiringDate -like '* ,*') { $RetiringDate -replace ".$" }else { $RetiringDate }
+                        $RetiredFeature = $RetiredFeature | Where-Object { $_.RetiredFeature } | Sort-Object RetiredFeature -Unique
+                        $RetiringFeature = $RetiredFeature.RetiredFeature -join ', '
+                        $RetiringDate = $RetiredFeature.RetiredDate -join ', '
                     }
                 else 
                     {
@@ -132,7 +128,7 @@ If ($Task -eq 'Processing') {
                                     'Consumed IPs'                                 = [string]$ConsumedIPs;
                                     'Available IPs'                                = [string]$AvailableIPs;
                                     'Subnet Name'                                  = $2.name;
-                                    'Private Subnet'                               = if($2.properties.defaultOutboundAccess -eq 'false'){$true}else{$false};
+                                    'Private Subnet'                               = if("$($2.properties.defaultOutboundAccess)" -eq 'False'){$true}else{$false};
                                     'Subnet Prefix'                                = [string]$Prefixes;
                                     'Subnet Private Link Service Network Policies' = $2.properties.privateLinkServiceNetworkPolicies;
                                     'Subnet Private Endpoint Network Policies'     = $2.properties.privateEndpointNetworkPolicies;

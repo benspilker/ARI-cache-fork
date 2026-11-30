@@ -67,6 +67,8 @@ If ($Task -eq 'Processing')
                     $timecreated = [datetime]$timecreated
                     $timecreated = $timecreated.ToString("yyyy-MM-dd HH:mm")
                     $dataSize = ''
+                    $OSDisk = ''
+                    $OSDiskSize = ''
                     $VMDisks = foreach ($Key in @($data.storageProfile.osDisk.managedDisk.id) + @($data.storageProfile.dataDisks.managedDisk.id)) { Get-ARIIndexItem $DiskIndex $Key }
                     $SeenDisk = @{}
                     $VMDisks = foreach ($Candidate in ($VMDisks | Sort-Object Pos)) { if (!$SeenDisk.ContainsKey($Candidate.Pos)) { $SeenDisk[$Candidate.Pos] = $true; $Candidate.Disk } }
@@ -203,13 +205,12 @@ If ($Task -eq 'Processing')
                                     if ($VMDisk.id -eq $data.storageProfile.osDisk.managedDisk.id)
                                         {
                                             $OSDisk = $VMDisk.sku.name
-                                        }
-                                    if ($VMDisk.id -eq $data.storageProfile.dataDisks.managedDisk.id)
-                                        {
                                             $OSDiskSize = $VMDisk.properties.diskSizeGB
                                         }
                                 }
                         }
+
+                    if (!$OSDiskSize) { $OSDiskSize = $data.storageProfile.osDisk.diskSizeGB }
 
                     if ($data.storageProfile.dataDisks.managedDisk.id)
                         {

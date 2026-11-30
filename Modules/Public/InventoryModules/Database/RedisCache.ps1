@@ -42,20 +42,16 @@ If ($Task -eq 'Processing') {
                     {
                         $RetiredFeature = foreach ($Retire in $Retired)
                             {
-                                $RetiredServiceID = $Unsupported | Where-Object {$_.Id -eq $Retired.ServiceID}
+                                $RetiredServiceID = $Unsupported | Where-Object {$_.Id -eq $Retire.ServiceID}
                                 $tmp0 = [pscustomobject]@{
                                         'RetiredFeature'            = $RetiredServiceID.RetiringFeature
                                         'RetiredDate'               = $RetiredServiceID.RetirementDate 
                                     }
                                 $tmp0
                             }
-                        $RetiringFeature = if ($RetiredFeature.RetiredFeature.count -gt 1) { $RetiredFeature.RetiredFeature | ForEach-Object { $_ + ' ,' } }else { $RetiredFeature.RetiredFeature}
-                        $RetiringFeature = [string]$RetiringFeature
-                        $RetiringFeature = if ($RetiringFeature -like '* ,*') { $RetiringFeature -replace ".$" }else { $RetiringFeature }
-
-                        $RetiringDate = if ($RetiredFeature.RetiredDate.count -gt 1) { $RetiredFeature.RetiredDate | ForEach-Object { $_ + ' ,' } }else { $RetiredFeature.RetiredDate}
-                        $RetiringDate = [string]$RetiringDate
-                        $RetiringDate = if ($RetiringDate -like '* ,*') { $RetiringDate -replace ".$" }else { $RetiringDate }
+                        $RetiredFeature = $RetiredFeature | Where-Object { $_.RetiredFeature } | Sort-Object RetiredFeature -Unique
+                        $RetiringFeature = $RetiredFeature.RetiredFeature -join ', '
+                        $RetiringDate = $RetiredFeature.RetiredDate -join ', '
                     }
                 else 
                     {
@@ -70,7 +66,7 @@ If ($Task -eq 'Processing') {
                         $obj = @{
                             'ID'                    = $1.id;
                             'Subscription'          = $sub1.Name;
-                            'ResourceGroup'         = $1.RESOURCEGROUP;
+                            'Resource Group'        = $1.RESOURCEGROUP;
                             'Name'                  = $1.NAME;
                             'Location'              = $1.LOCATION;
                             'Zone'                  = $Zones;

@@ -48,20 +48,16 @@ If ($Task -eq 'Processing')
                     {
                         $RetiredFeature = foreach ($Retire in $Retired)
                             {
-                                $RetiredServiceID = $Unsupported | Where-Object {$_.Id -eq $Retired.ServiceID}
+                                $RetiredServiceID = $Unsupported | Where-Object {$_.Id -eq $Retire.ServiceID}
                                 $tmp0 = [pscustomobject]@{
                                         'RetiredFeature'            = $RetiredServiceID.RetiringFeature
                                         'RetiredDate'               = $RetiredServiceID.RetirementDate 
                                     }
                                 $tmp0
                             }
-                        $RetiringFeature = if ($RetiredFeature.RetiredFeature.count -gt 1) { $RetiredFeature.RetiredFeature | ForEach-Object { $_ + ' ,' } }else { $RetiredFeature.RetiredFeature}
-                        $RetiringFeature = [string]$RetiringFeature
-                        $RetiringFeature = if ($RetiringFeature -like '* ,*') { $RetiringFeature -replace ".$" }else { $RetiringFeature }
-
-                        $RetiringDate = if ($RetiredFeature.RetiredDate.count -gt 1) { $RetiredFeature.RetiredDate | ForEach-Object { $_ + ' ,' } }else { $RetiredFeature.RetiredDate}
-                        $RetiringDate = [string]$RetiringDate
-                        $RetiringDate = if ($RetiringDate -like '* ,*') { $RetiringDate -replace ".$" }else { $RetiringDate }
+                        $RetiredFeature = $RetiredFeature | Where-Object { $_.RetiredFeature } | Sort-Object RetiredFeature -Unique
+                        $RetiringFeature = $RetiredFeature.RetiredFeature -join ', '
+                        $RetiringDate = $RetiredFeature.RetiredDate -join ', '
                     }
                 else 
                     {
@@ -81,7 +77,7 @@ If ($Task -eq 'Processing')
                             'Retiring Feature'     = $RetiringFeature;
                             'Retiring Date'        = $RetiringDate;
                             'Status'               = $data.status;
-                            'Geo-Replication'      = $data.zoneRedundant;
+                            'Zone Redundant'        = $data.zoneRedundant;
                             'Throughput Units'     = $1.sku.capacity;
                             'Local Authentication' = $LocalAuth;
                             'Auto-Inflate'         = $data.isAutoInflateEnabled;
@@ -131,7 +127,7 @@ Else
         $Exc.Add('Retiring Feature')
         $Exc.Add('Retiring Date')
         $Exc.Add('Status')
-        $Exc.Add('Geo-Rep')
+        $Exc.Add('Zone Redundant')
         $Exc.Add('Throughput Units')
         $Exc.Add('Local Authentication')
         $Exc.Add('Auto-Inflate')
